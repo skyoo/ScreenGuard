@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>ScreenGuard</string>
+	<key>CFBundleExecutable</key>
+	<string>ScreenGuard</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.skyoo.ScreenGuard</string>
+	<key>CFBundleIconFile</key>
+	<string>ScreenGuard</string>
+	<key>CFBundleName</key>
+	<string>ScreenGuard</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.12.0</string>
+	<key>CFBundleVersion</key>
+	<string>27</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>ScreenGuard 仅用于执行用户请求的系统锁屏操作。</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>仅在你开启蓝牙状态采集后，查看已配对设备的连接变化，用于时间线与可选通知；不扫描附近设备。</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>ScreenGuard</string>
+</dict>
+</plist>

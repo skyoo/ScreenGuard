@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "client_id": "dingxxxxxxxxxxxxxxxx",
+  "read_only": false,
+  "allowed_staff_ids": [
+    "your-dingtalk-staff-id"
+  ]
+}

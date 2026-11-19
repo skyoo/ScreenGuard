@@ -1,0 +1,34 @@
+# SwiftPM and Xcode build output
+.build/
+DerivedData/
+
+# Packaged and locally built binaries
+ScreenGuard.app/
+ScreenGuardDingTalk
+
+# macOS/editor metadata
+.DS_Store
+*.swp
+*.xcuserstate
+
+# Local runtime data
+command.sock
+*.log
+.screen-guard-signing-identity
+
+# Private runtime files, exports, and local credentials
+.env
+.env.*
+!.env.example
+dingtalk.json
+usage.json
+app-usage.json
+events.json
+replay.json
+remote-replay-*.json
+preferences.plist
+launch-agent.plist
+/data/
+/logs/
+/backup/
+/backups/
