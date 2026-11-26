@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [钉钉配置](dingtalk.md) · [升级与回滚](operations.md) · [常见问题](troubleshooting.md)
 
-本文对应 ScreenGuard 0.12.0。应用是当前用户登录会话中的菜单栏程序，关闭设置窗口会继续运行；菜单中的“退出”才结束应用。登录启动也发生在用户登录后，无法覆盖 FileVault 开机解锁界面。
+本文对应 ScreenGuard 0.12.1。应用是当前用户登录会话中的菜单栏程序，关闭设置窗口会继续运行；菜单中的“退出”才结束应用。登录启动也发生在用户登录后，无法覆盖 FileVault 开机解锁界面。
 
 ## 环境要求
 
@@ -63,7 +63,7 @@ SCREEN_GUARD_ALLOW_ADHOC=1 ./build-app.sh
 
 ## 使用已打包的应用
 
-当前提供 `ScreenGuard-0.12.0-macOS-arm64.dmg` 和对应 ZIP，适用于 Apple 芯片 Mac 与 macOS 13+；安装后菜单版本为 0.12.0（build 27）。本版包含安全修复，并重新构建 Go 辅助进程。当前本机包为 ad hoc 临时签名、未公证，签名与授权边界见上文。
+当前本地安装包为 `ScreenGuard-0.12.1-macOS-arm64.dmg` 和对应 ZIP，适用于 Apple 芯片 Mac 与 macOS 13+；安装后菜单版本为 0.12.1（build 28）。本版增加 GitHub 项目主页入口，保留 0.12.0 的安全修复。当前本机包为 ad hoc 临时签名、未公证，签名与授权边界见上文。
 
 1. 升级前从旧版菜单正常退出，保留旧包和 [数据备份](operations.md#备份)。
 2. 双击 DMG，将 `ScreenGuard.app` 拖入 `Applications`（应用程序）。
@@ -88,6 +88,8 @@ DMG 安装不自动安装登录启动任务。仓库中的 `install-launch-agent
 3. 若需要锁屏，完成下方辅助功能授权，再在本机尝试一次锁屏。
 4. 在统计、时间线、系统安全页查看数据。首次状态不算新登录，首次配置扫描不产生变更告警。
 5. 需要远程通知时继续配置 [钉钉](dingtalk.md)，不配置也能使用本机功能。
+
+菜单底部的「GitHub」及「设置 → 常规 → 关于 ScreenGuard → 项目主页」可在默认浏览器打开 [项目主页](https://github.com/skyoo/ScreenGuard)，查看源码、文档与发布版本。
 
 “仅熄屏”调用 `pmset displaysleepnow`，不主动改变会话锁定状态；macOS 自身的锁屏策略仍可能生效。显示器休眠与整机睡眠不同，系统可因自身电源策略进入整机睡眠。
 

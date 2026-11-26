@@ -1,6 +1,8 @@
 # ScreenGuard for macOS
 
-ScreenGuard 是一个 macOS 菜单栏工具，提供空闲后熄屏/锁屏、多平台私信控制、多渠道通知、使用统计和系统安全事件提醒。当前版本 **0.12.0（build 27）**，详细变更见 [CHANGELOG](CHANGELOG.md)。
+ScreenGuard 是一个 macOS 菜单栏工具，提供空闲后熄屏/锁屏、多平台私信控制、多渠道通知、使用统计和系统安全事件提醒。当前版本 **0.12.1（build 28）**，详细变更见 [CHANGELOG](CHANGELOG.md)。
+
+项目主页：[GitHub · skyoo/ScreenGuard](https://github.com/skyoo/ScreenGuard)。应用菜单底部及「设置 → 常规 → 关于 ScreenGuard」均可直接打开。
 
 ## 能做什么
 
@@ -37,7 +39,7 @@ ScreenGuard 是一个 macOS 菜单栏工具，提供空闲后熄屏/锁屏、多
 
 需要 macOS 13+。从源码构建需要 Command Line Tools、Swift 5.9+ 和 Go 1.27.4+；项目测试使用 Swift Testing，需要支持它的较新 Swift 工具链。
 
-安装已有发布包：打开 `ScreenGuard-0.12.0-macOS-arm64.dmg`，将应用拖入「应用程序」，弹出磁盘后从该目录启动；也提供 ZIP 和 SHA-256 校验文件。本地打包产物默认在 `.build/packages/0.12.0-27/`。现有登录启动项绑定原应用路径，升级时可直接替换原路径的副本；详情见 [安装步骤](docs/getting-started.md#使用已打包的应用)。当前本机包为临时签名、未公证。
+安装已打包的应用：打开 `ScreenGuard-0.12.1-macOS-arm64.dmg`，将应用拖入「应用程序」，弹出磁盘后从该目录启动；也提供 ZIP 和 SHA-256 校验文件。本地打包产物默认在 `.build/packages/0.12.1-28/`。现有登录启动项绑定原应用路径，升级时可直接替换原路径的副本；详情见 [安装步骤](docs/getting-started.md#使用已打包的应用)。当前本机包为临时签名、未公证。
 
 在仓库根目录执行；升级现有安装时请先正常退出应用并 [备份](docs/operations.md#备份)。
 

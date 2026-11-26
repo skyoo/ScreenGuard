@@ -199,11 +199,12 @@ struct ScreenGuardMenu: View {
                 .font(.caption)
                 .foregroundStyle(model.lastError == nil ? Color.secondary : Color.red)
                 .lineLimit(2)
-            HStack {
+            HStack(spacing: 12) {
                 Text("空闲 \(model.idleDescription)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
+                GitHubProjectLink()
                 Button("退出") { NSApplication.shared.terminate(nil) }
                     .buttonStyle(.link)
             }

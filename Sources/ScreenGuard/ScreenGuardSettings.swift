@@ -94,6 +94,12 @@ struct ScreenGuardSettings: View {
                     }
                 }
             }
+
+            Section("关于 ScreenGuard") {
+                LabeledContent("项目主页") {
+                    GitHubProjectLink()
+                }
+            }
         }
         .formStyle(.grouped)
         .padding(.top, 12)
