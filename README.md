@@ -4,6 +4,8 @@ ScreenGuard 是一个 macOS 菜单栏工具，提供空闲后熄屏/锁屏、多
 
 项目主页：[GitHub · skyoo/ScreenGuard](https://github.com/skyoo/ScreenGuard)。应用菜单底部及「设置 → 常规 → 关于 ScreenGuard」均可直接打开。
 
+**第一次使用：** [下载安装包](https://github.com/skyoo/ScreenGuard/releases/latest) → [新手使用指南](docs/user-guide.md) → [钉钉配置与白名单 ID 获取](docs/dingtalk.md#staff-id)。安装包用户无需安装开发工具。
+
 ## 能做什么
 
 | 功能 | 当前行为 |
@@ -37,29 +39,19 @@ ScreenGuard 是一个 macOS 菜单栏工具，提供空闲后熄屏/锁屏、多
 
 ## 快速开始
 
-需要 macOS 13+。从源码构建需要 Command Line Tools、Swift 5.9+ 和 Go 1.27.4+；项目测试使用 Swift Testing，需要支持它的较新 Swift 工具链。
+1. 在 [GitHub Releases](https://github.com/skyoo/ScreenGuard/releases/latest) 的 **Assets** 下载 `ScreenGuard-0.12.1-macOS-arm64.dmg`。当前包适用于 Apple 芯片 Mac、macOS 13+；也提供 ZIP 和 SHA-256 校验文件。
+2. 升级前从旧版菜单正常退出并 [备份](docs/operations.md#备份)。打开 DMG，将应用拖入「应用程序」，弹出安装磁盘，再从应用程序目录启动。当前包为临时签名、未公证；首次无法打开时见 [安装排障](docs/troubleshooting.md#下载后无法打开应用)。
+3. 点击屏幕顶部菜单栏图标 → 齿轮 → 常规，选择空闲动作、阈值和锁屏后熄屏时间。锁屏需要系统设置 → 隐私与安全性 → 辅助功能中允许当前副本；仅熄屏通常无需额外授权。
+4. 只使用本机菜单、统计与时间线，到这里即可。需要应用排行时，在统计页开启采集；需要设备监测时，参见 [网络、蓝牙和电池](docs/devices.md)。
+5. 需要钉钉私信控制时，按 [企业机器人配置](docs/dingtalk.md#配置企业机器人) 准备 Client ID／Secret，并按 [ID 获取说明](docs/dingtalk.md#staff-id) 填写 **企业成员 userId（Staff ID）**，先用只读模式私聊 `状态` 验证。个人资料里的「钉钉号」不能替代。
+6. 需要主动通知时，在「通知」页另行启用渠道并发送测试；需要日报、周报、月报时分别开启。飞书、企业微信、Telegram 的 [主动推送](docs/notifications.md) 与 [私信控制](docs/remote-control.md) 分开配置。
+7. 需要登录后启动时，安装包用户在 macOS「登录项 → 登录时打开」添加已安装的应用；源码用户另有仓库启动脚本。具体区别见 [登录后自动启动](docs/getting-started.md#登录后自动启动)。
 
-安装已打包的应用：打开 `ScreenGuard-0.12.1-macOS-arm64.dmg`，将应用拖入「应用程序」，弹出磁盘后从该目录启动；也提供 ZIP 和 SHA-256 校验文件。本地打包产物默认在 `.build/packages/0.12.1-28/`。现有登录启动项绑定原应用路径，升级时可直接替换原路径的副本；详情见 [安装步骤](docs/getting-started.md#使用已打包的应用)。当前本机包为临时签名、未公证。
+完整操作路径、首次验证与截图求助时应遮挡的内容见 [新手使用指南](docs/user-guide.md)。
 
-在仓库根目录执行；升级现有安装时请先正常退出应用并 [备份](docs/operations.md#备份)。
+### 从源码构建与打包
 
-```bash
-security find-identity -v -p codesigning
-SCREEN_GUARD_SIGNING_IDENTITY="Developer ID Application: 你的名称 (TEAMID)" ./build-app.sh
-open ScreenGuard.app
-```
-
-构建要求固定签名身份。仅在临时本机构建时，可显式运行 `SCREEN_GUARD_ALLOW_ADHOC=1 ./build-app.sh`；临时签名升级后可能再次要求辅助功能或 Keychain 授权。完整安装流程、签名选择和权限说明见 [安装与权限](docs/getting-started.md)。
-
-已有完整应用包时，运行 `./package-app.sh` 生成 DMG、ZIP 和校验文件；可用 `./package-app.sh /完整路径/ScreenGuard.app /输出目录` 指定来源和目录。脚本只读取、复制应用，不重建或重新签名；详细流程见 [打包说明](docs/operations.md#构建与打包)。
-
-1. 点击菜单栏图标，打开设置 → 常规，选择空闲动作、阈值和锁屏后熄屏时间。视频与演示保护只接受指定应用的请求，默认仅前台；画中画／副屏可单独启用后台保护，详见 [排障说明](docs/troubleshooting.md#看视频时突然锁屏或熄屏)。
-2. 需要锁屏时，在系统设置 → 隐私与安全性 → 辅助功能中允许当前安装的 ScreenGuard。
-3. 需要私信命令时，打开设置 → 远程控制，按 [多平台控制接入](docs/remote-control.md) 配置各平台；钉钉沿用现有凭据与 Staff ID 白名单。
-4. 需要企业微信、飞书或 Telegram 时，打开设置 → 通知，按 [接入指南](docs/notifications.md) 保存并测试；可同时启用多个渠道。
-5. 需要设备记录时，在设置 → 设备配置 [网络、蓝牙和电池](docs/devices.md)。蓝牙及全部设备通知默认关闭。
-6. 需要应用排行时，在设置 → 统计中开启前台应用采集，按 [说明](docs/app-usage.md) 设置排除列表。
-7. 需要登录后启动时，正常退出已运行实例，再在仓库根目录执行 `./install-launch-agent.sh`。
+开发者才需要 Command Line Tools、Swift 5.9+ 和 Go 1.27.4+；测试另需支持 Swift Testing 的工具链。按 [源码构建与固定签名](docs/getting-started.md#从源码构建) 操作。已有完整签名应用可用 `./package-app.sh` 生成 DMG、ZIP 和校验文件，见 [打包说明](docs/operations.md#构建与打包)。本地打包目录为 `.build/packages/0.12.1-28/`。
 
 ## 常用远程命令
 
@@ -80,11 +72,12 @@ open ScreenGuard.app
 
 | 文档 | 内容 |
 | --- | --- |
-| [安装与权限](docs/getting-started.md) | 构建、固定签名、首次配置、登录启动、权限需求 |
+| [新手使用指南](docs/user-guide.md) | 下载、拖拽安装、本机使用、钉钉三项配置、首次验证与登录启动 |
+| [安装与权限](docs/getting-started.md) | 发布包安装、权限、登录启动，以及开发者构建和固定签名 |
 | [多平台私信控制](docs/remote-control.md) | 接收器、凭据、发送者白名单、只读模式与消息安全 |
 | [设备状态](docs/devices.md) | 网络、蓝牙、电池采集和通知开关，权限与覆盖边界 |
 | [多渠道通知](docs/notifications.md) | 钉钉、企业微信、飞书、Telegram 接入、场景规则和重试边界 |
-| [钉钉、通知与报告](docs/dingtalk.md) | 企业机器人、命令表、30 秒合并、重试、报告统计口径 |
+| [钉钉、通知与报告](docs/dingtalk.md) | 企业机器人创建、Staff ID 获取、白名单、只读模式、命令与报告 |
 | [每应用使用时长](docs/app-usage.md) | 采集开关、前台互动口径、排除列表、排行趋势及周期报告 |
 | [安全监控与隐私](docs/security.md) | 采样范围、SSH 风险规则、配置基线、布防和能力限制 |
 | [升级、备份与回滚](docs/operations.md) | 数据位置、发布包、健康检查、数据保留、卸载 |
